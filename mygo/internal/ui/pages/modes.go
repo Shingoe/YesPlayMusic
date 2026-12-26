@@ -32,9 +32,13 @@ func (p *Pages) modes(source string, modes []model.Mode) {
 		}
 	})
 	rest := modes[len(heroes):]
-	for r := 0; r < len(rest); r += 3 {
-		ui.Row().Style(s.MarginTop(24), s.Height(modeRowH), s.NoShrink(true), s.Gap(16), s.Width(s.Fill)).Children(func() {
-			for i := r; i < r+3; i++ {
+	cols, gap := 3, float32(16)
+	if len(rest) == 2 || len(rest) == 4 {
+		cols, gap = 2, 24
+	}
+	for r := 0; r < len(rest); r += cols {
+		ui.Row().Style(s.MarginTop(16), s.Height(modeRowH), s.NoShrink(true), s.Gap(gap), s.Width(s.Fill)).Children(func() {
+			for i := r; i < r+cols; i++ {
 				if i < len(rest) {
 					// The padding of a card would widen it beside the others.
 					ui.Box().Style(s.Grow(1), s.Basis(0), s.MinWidth(0), s.Height(s.Fill)).Children(func() { p.modeRow(source, rest[i]) })
