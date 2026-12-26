@@ -12,7 +12,7 @@ import (
 )
 
 // Heart is the color of a song liked.
-var Heart = s.Hex("#FF5C7A")
+var Heart = s.Hex("#E6397C")
 
 // HeartLabel names the button that likes a song, liked or not.
 func HeartLabel(liked bool) string {
