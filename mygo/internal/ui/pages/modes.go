@@ -105,12 +105,13 @@ func (p *Pages) modeHero(source string, m model.Mode) {
 	look := s.Of(
 		s.Grow(1), s.Basis(0), s.MinWidth(0), s.Height(s.Fill), s.Align(s.Stretch), s.Justify(s.Start), s.Radius(20),
 		s.Overflow(s.Clip), theme.FadeColors, s.Background(homeCard),
+		s.BorderWidth(1), s.BorderColor(s.RGBA(255, 255, 255, 0.06)),
 	)
 	var b ui.Element
 	if m.Playlist != "" {
 		b = ui.ButtonBase().Label(m.Title).OnClick(func() {
 			p.open(navigation.Route{Page: navigation.Playlist, ID: m.Playlist, Source: source})
-		}).Style(look, s.Hover(s.Background(homeCardHover)))
+		}).Style(look, s.Hover(s.Background(homeCardHover), s.BorderColor(s.Hex("#E6397C").Alpha(0.42))))
 	} else {
 		b = ui.Row().Style(look)
 	}
@@ -166,7 +167,9 @@ func (p *Pages) modeRow(source string, m model.Mode) {
 	})
 	b.Style(
 		s.Size(s.Fill), s.Radius(16), s.PaddingLeft(8), s.PaddingRight(16), s.Align(s.Center),
-		theme.FadeColors, s.Background(homeCard), s.Hover(s.Background(homeCardHover)),
+		theme.FadeColors, s.Background(homeCard),
+		s.BorderWidth(1), s.BorderColor(s.RGBA(255, 255, 255, 0.06)),
+		s.Hover(s.Background(homeCardHover), s.BorderColor(s.Hex("#E6397C").Alpha(0.42))),
 	).Children(func() {
 		ui.Row().Style(s.Align(s.Center), s.Grow(1), s.MinWidth(0)).Children(func() {
 			ui.DynamicOn(image, func(image string) {
@@ -278,7 +281,10 @@ func (p *Pages) stationHero(source string, m model.Mode) {
 		}
 		start()
 	}
-	card := ui.Box().Style(s.Grow(1), s.Basis(0), s.MinWidth(0), s.Height(s.Fill), s.Radius(20), s.Overflow(s.Clip))
+	card := ui.Box().Style(
+		s.Grow(1), s.Basis(0), s.MinWidth(0), s.Height(s.Fill), s.Radius(20), s.Overflow(s.Clip),
+		s.BorderWidth(1), s.BorderColor(s.RGBA(255, 255, 255, 0.08)),
+	)
 	card.Children(func() {
 		// The clip rounds each thing drawn on its own: the cover would show
 		// through the edge of what is over it. Cached, all of them draw as one
