@@ -1,0 +1,24 @@
+name: Build Sweet-Cool Pink (Windows x64)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: mygo/go.mod
+          cache-dependency-path: mygo/go.sum
+      - name: Install archive tools
+        run: sudo apt-get update && sudo apt-get install -y libarchive-tools
+      - name: Package Windows x64 Portable
+        run: |
+          chmod +x mygo/scripts/*.sh
+          sh mygo/scripts/package.sh "windows-x64" "$PWD/dist"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: YesPlayMusic-SweetCoolPink-win-x64
+          path: dist/*-portable.zip
