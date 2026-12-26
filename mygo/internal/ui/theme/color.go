@@ -8,17 +8,17 @@ import (
 
 // The app is dark only.
 var (
-	Ground   = s.Hex("#0B0B0D") // behind everything
-	Surface  = s.Hex("#18181B") // rows and cards
-	Raised   = s.Hex("#242428") // on a surface, and chosen things
-	Hover    = s.Hex("#303036")
+	Ground   = s.Hex("#0B090C") // behind everything
+	Surface  = s.Hex("#171419") // rows and cards
+	Raised   = s.Hex("#231E26") // on a surface, and chosen things
+	Hover    = s.Hex("#302935")
 	Ink      = s.Hex("#F7F7F8") // text, from strong to faint
 	Muted    = s.Hex("#A1A1AA")
 	Faint    = s.Hex("#85858F")
-	Floating = s.Hex("#18181B") // the player bar and menus
-	Tip      = s.Hex("#2E2E33")
+	Floating = s.Hex("#171419") // the player bar and menus
+	Tip      = s.Hex("#2C2530")
 	White    = s.Hex("#FFFFFF")
-	Line     = s.RGBA(255, 255, 255, 15./255) // dividers
+	Line     = s.RGBA(255, 255, 255, 18./255) // dividers
 	Error    = s.Hex("#FF8589")               // text and icons of what went wrong
 
 	// Accent is the color the user picks. It comes from the window's theme,
