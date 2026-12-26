@@ -20,7 +20,7 @@ import (
 // SwatchColors are the accent colors of settings.Swatches, as Flutter's dark
 // ones.
 var SwatchColors = []s.Color{
-	s.Hex("#D6B0FA"), s.Hex("#8EC5FF"), s.Hex("#8FE3C0"), s.Hex("#F6C453"), s.Hex("#FF9EB5"), s.Hex("#FF9A5C"),
+	s.Hex("#D6B0FA"), s.Hex("#8EC5FF"), s.Hex("#8FE3C0"), s.Hex("#F6C453"), s.Hex("#E6397C"), s.Hex("#FF9A5C"),
 }
 
 // goos is the system the app runs on; tests set it to show what each one
