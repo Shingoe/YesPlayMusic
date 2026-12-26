@@ -178,9 +178,9 @@ func progressSegment(pb *playback.Playback, words *lyrics.Lyrics, set *settings.
 		Box:       s.Of(segment, s.Width(300)),
 		Radius:    segmentRadius,
 		LineInset: 12,
-		Played:    s.RGBA(255, 255, 255, 0.18),
+		Played:    s.Hex("#E6397C").Alpha(0.35),
 		Ahead:     s.RGBA(255, 255, 255, 0.08),
-		Pointer:   theme.Ink,
+		Pointer:   s.Hex("#E6397C"),
 		Tip:       s.Of(s.Background(theme.Tip), s.Shadow(s.BoxShadow{Y: 6, Blur: 19.5, Color: s.RGBA(0, 0, 0, 0.4)})),
 	})
 	active := ui.NewMemo(func() int { return lyrics.At(words.Lines().Get(), pb.Position().Get()).Active() })
