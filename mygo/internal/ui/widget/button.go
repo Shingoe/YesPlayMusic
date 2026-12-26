@@ -35,7 +35,7 @@ func Icon(name string, size int, color s.Color) ui.Element {
 type pillLook struct{ plain, hover, pressed, text s.Color }
 
 var (
-	strongLook = pillLook{theme.Ink, theme.White, s.Hex("#E4E4E7"), theme.Ground}
+	strongLook = pillLook{s.Hex("#E6397C"), s.Hex("#F04F8D"), s.Hex("#CC2E6C"), theme.White}
 	softLook   = pillLook{s.RGBA(255, 255, 255, 0.08), s.RGBA(255, 255, 255, 0.12), s.RGBA(255, 255, 255, 0.04), theme.Ink}
 )
 
