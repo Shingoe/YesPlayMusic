@@ -23,8 +23,8 @@ import (
 
 // The look of the sections of home and Discover pages.
 const (
-	shelfGap   = 24
-	shelfCard  = 180 // about: cards widen to fill the row
+	shelfGap   = 28
+	shelfCard  = 220 // about: cards widen to fill the row
 	songRowH   = 56
 	songsPage  = 12
 	songsCols  = 3
@@ -600,35 +600,18 @@ func (p *Pages) shelfCard(it browseItem, side func() float32) {
 				} else {
 					widget.Card(p.Artwork, it.cover, side, radius)
 				}
-				if it.plays > 0 {
-					playsPill(it.plays)
-				}
 			})
 			align := s.Of()
 			if it.round {
 				align = s.Of(s.Width(s.Fill), s.TextAlign(s.Center))
 			}
-			ui.Box().Style(s.MarginTop(12)).Children(func() {
+			ui.Box().Style(s.MarginTop(10)).Children(func() {
 				widget.RatedTitle(it.title, it.rating,
-					align, theme.Text(15, 700, theme.Body), s.SingleLine(false), s.MaxLines(2),
+					align, theme.Text(14, 600, theme.Body), s.SingleLine(true),
 					s.TextColor(theme.Ink), s.GroupHover(s.TextColor(theme.Accent)), s.When(held, s.TextColor(theme.Accent)), theme.FadeColors,
 				)
 			})
-			if it.sub != "" {
-				ui.Text(it.sub).Style(s.MarginTop(4), theme.Text(13, 500, theme.Body), s.TextColor(theme.Faint))
-			}
 		})
-	})
-}
-
-// playsPill is how often a playlist was played, on the corner of its cover.
-func playsPill(plays int) {
-	ui.Row().Style(
-		s.Position(s.Absolute), s.Top(8), s.Right(8), s.Height(22), s.PaddingLeft(7), s.PaddingRight(8), s.Gap(4), s.Radius(11),
-		s.Align(s.Center), s.Background(s.RGBA(0, 0, 0, 0.5)),
-	).Children(func() {
-		widget.Icon("headphones", 16, theme.White)
-		ui.Text(l10n.ShortCount(plays)).Style(theme.Text(11, 700, theme.Body), theme.Digits, s.TextColor(theme.White))
 	})
 }
 
