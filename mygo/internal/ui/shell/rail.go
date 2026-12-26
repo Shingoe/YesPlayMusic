@@ -67,8 +67,8 @@ func railButton(icon, label string, active func() bool, click func()) {
 				s.Background(theme.Clear(theme.Glass(theme.Surface))), s.TextColor(theme.RailIcon),
 				s.GroupHover(s.Background(theme.Glass(theme.Surface)), s.TextColor(theme.RailIconActive)),
 				s.When(active,
-					s.Background(theme.Glass(theme.Raised)), s.TextColor(theme.RailIconActive),
-					s.GroupHover(s.Background(theme.Glass(theme.Raised))),
+					s.Background(theme.Accent.Alpha(0.16)), s.TextColor(theme.Accent),
+					s.GroupHover(s.Background(theme.Accent.Alpha(0.22))),
 				),
 			).Children(func() { ui.Icon(assets.Icon(icon, 24)).Style(s.Size(24)) })
 		})
