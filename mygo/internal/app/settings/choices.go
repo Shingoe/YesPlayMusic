@@ -34,6 +34,9 @@ func (s *Settings) SetLang(code string) { s.change(func(p *platform.Prefs) { p.L
 // Swatch is the index of the accent color in Swatches.
 func (s *Settings) Swatch() int {
 	name := s.read(func(p *platform.Prefs) any { return p.Swatch }).(string)
+	if name == "" {
+		return 4
+	}
 	return max(slices.Index(Swatches, name), 0)
 }
 
