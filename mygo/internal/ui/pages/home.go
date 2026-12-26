@@ -28,7 +28,7 @@ const (
 	songRowH   = 56
 	songsPage  = 12
 	songsCols  = 3
-	modeHeroH  = 200
+	modeHeroH  = 180
 	modeRowH   = 80
 	chartCards = 4
 	// Between the two buttons of a section's pages.
@@ -54,7 +54,7 @@ func (p *Pages) homePage() {
 					name = a.Name
 				}
 				return l10n.GreetingTo(now, name)
-			}).Style(s.MarginTop(4), theme.Text(44, 900, theme.Wide), s.TextColor(theme.Ink))
+			}).Style(s.MarginTop(4), theme.Text(34, 900, theme.Wide), s.TextColor(theme.Ink))
 		}
 		bones := func() { sectionBones(p.layout(source)) }
 		if p.Plugins.Starting() {
