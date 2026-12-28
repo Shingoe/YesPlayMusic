@@ -14,6 +14,11 @@ jobs:
           cache-dependency-path: mygo/go.sum
       - name: Install archive tools
         run: sudo apt-get update && sudo apt-get install -y libarchive-tools
+      - name: Fix Windows thumbbar click (upgrade mygo to beta.14)
+        run: |
+          cd mygo
+          go get github.com/egoist/mygo@v1.0.0-beta.14
+          go mod tidy
       - name: Package Windows x64 Portable
         run: |
           chmod +x mygo/scripts/*.sh
